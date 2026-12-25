@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>オリハネ</title>
+<meta name="description" content="速すぎる羽は、ゆっくりになる。1秒に60回しか数えない世界を飛ぶ折り紙のハチドリのドット絵アクションと、エイリアシングのラボ。">
+<meta property="og:title" content="オリハネ — 速すぎる羽は、ゆっくりになる">
+<meta property="og:description" content="1秒に60回しか数えない世界を飛ぶ、折り紙のハチドリのドット絵アクション">
+<meta property="og:image" content="https://kumi0708.github.io/game-input-aliasing-lab/images/hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%23fdf4e0' d='M0 0h16v16H0z'/><path fill='%231f7fd6' d='M1 14 8 2v6z'/><path fill='%23f0562b' d='M15 14 8 2v6z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#/" data-ja="オリハネ" data-en="FOLDWING"></a>
+  <nav><a href="#/" data-nav="play" data-ja="遊ぶ" data-en="Play"></a><a href="#/lab" data-nav="lab" data-ja="ラボ" data-en="Lab"></a></nav>
+  <div class="right"><button id="sound" class="plain"></button><button id="lang" class="plain"></button><a class="plain gh" href="https://github.com/kumi0708/game-input-aliasing-lab">GitHub</a></div>
+</header>
+<main id="play" data-page>
+  <canvas id="screen" tabindex="0" data-ja-label="ゲーム画面" data-en-label="Game screen"></canvas>
+  <div id="title">
+    <h1><canvas id="logo"></canvas><span class="sr" data-ja="オリハネ" data-en="FOLDWING"></span></h1>
+    <p class="tag" data-ja="速すぎる羽は、&#10;ゆっくりになる。" data-en="Flap too fast,&#10;and you slow down."></p>
+    <p class="lead" data-ja="この空が羽を見るのは、1秒に60回だけ。30をこえると数えまちがいが始まる。" data-en="This sky looks at your wings only 60 times a second. Past 30 flaps, it starts to miscount."></p>
+    <div class="row"><button id="start" class="go" data-ja="飛びたつ" data-en="Take off"></button></div>
+    <div class="row" id="stages"></div>
+    <p class="keys"><b data-ja="スペース / 画面を押す" data-en="Space / press anywhere"></b> <span data-ja="羽ばたきを速く" data-en="flap faster"></span></p>
+  </div>
+  <div id="tape-note" aria-hidden="true"><span data-ja="本当の羽ばたき" data-en="Real flaps"></span><span data-ja="数えられた羽ばたき" data-en="Counted flaps"></span></div>
+  <canvas id="tape" aria-hidden="true"></canvas>
+  <div id="hud" hidden>
+    <div class="stat"><span id="h-stage"></span><span id="h-time"></span><span id="h-star"></span></div>
+    <div class="acts"><button id="b-guide" aria-pressed="true" data-ja="道すじ" data-en="Path"></button><button id="b-retry" data-ja="最初から" data-en="Restart"></button><button id="b-pause" data-ja="止める" data-en="Pause"></button></div>
+    <p id="sign" role="status"></p>
+    <canvas id="gauge" data-ja-label="本当の羽ばたきと、数えられた羽ばたきのグラフ" data-en-label="Real versus counted flaps"></canvas>
+    <button id="pad" data-ja-label="羽ばたく" data-en-label="Flap">A</button>
+  </div>
+  <div id="card" hidden></div>
+</main>
+<main id="lab" data-page hidden></main>
+<script type="module" src="js/app.mjs"></script>
+</body>
+</html>
